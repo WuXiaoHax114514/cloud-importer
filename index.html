@@ -701,7 +701,36 @@ var CI = (function () {
     }
 
     /* ---- 等轴测预览 ---- */
+    var COLOR_RULES = [
+        ['water', [58, 110, 200]], ['lava', [220, 110, 30]], ['glass', [176, 208, 214]],
+        ['leaves', [66, 128, 62]], ['grass_block', [104, 156, 78]], ['dirt', [134, 96, 67]],
+        ['sand', [222, 208, 158]], ['gravel', [136, 130, 127]], ['stone_brick', [122, 122, 120]],
+        ['cobblestone', [128, 128, 126]], ['stone', [140, 140, 138]], ['deepslate', [80, 80, 84]],
+        ['brick', [150, 80, 66]], ['terracotta', [152, 94, 67]], ['concrete', [150, 150, 150]],
+        ['wool', [222, 222, 216]], ['planks', [166, 130, 78]], ['log', [120, 90, 58]],
+        ['_wood', [140, 105, 70]], ['fence', [150, 116, 74]], ['glowstone', [228, 190, 110]],
+        ['lantern', [214, 178, 108]], ['sea_lantern', [196, 226, 220]], ['copper', [184, 116, 92]],
+        ['iron', [196, 196, 200]], ['gold', [228, 196, 96]], ['diamond', [130, 220, 214]],
+        ['emerald', [86, 200, 122]], ['netherrack', [130, 66, 66]], ['quartz', [230, 228, 220]],
+        ['snow', [238, 242, 246]], ['ice', [166, 208, 236]], ['obsidian', [38, 32, 56]],
+        ['bedrock', [72, 72, 76]], ['torch', [220, 180, 90]], ['rail', [150, 150, 150]],
+        ['pumpkin', [206, 138, 48]], ['hay', [204, 176, 72]], ['clay', [158, 164, 176]]
+    ];
+    function ruleColor(id) {
+        var n = String(id).replace('minecraft:', '');
+        for (var i = 0; i < COLOR_RULES.length; i++) {
+            if (n.indexOf(COLOR_RULES[i][0]) >= 0) return COLOR_RULES[i][1];
+        }
+        return null;
+    }
     function hashColor(id) {
+        var r = ruleColor(id);
+        if (r) {
+            var h0 = 0;
+            for (var q = 0; q < String(id).length; q++) h0 = (h0 * 31 + String(id).charCodeAt(q)) | 0;
+            var j = (Math.abs(h0 >> 4) % 17) - 8;
+            return [Math.max(0, Math.min(255, r[0] + j)), Math.max(0, Math.min(255, r[1] + j)), Math.max(0, Math.min(255, r[2] + j))];
+        }
         var h = 0;
         for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) | 0;
         var hue = Math.abs(h) % 360;
