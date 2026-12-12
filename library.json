@@ -1,0 +1,13 @@
+{
+  "name": "BuilderMaster 云端库",
+  "version": 1,
+  "items": [
+    {
+      "name": "示例·石砖地板 8×8",
+      "url": "https://wuxiaohax114514.github.io/cloud-importer/demo/demo-floor.json",
+      "size": 1056,
+      "author": "BuilderMaster",
+      "note": "一格高，用来试下载流程"
+    }
+  ]
+}
